@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Birthday Surprise</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#ffb6c1,#ffd1dc);
+    text-align:center;
+    padding-top:80px;
+    overflow:hidden;
+}
+
+h1{
+    color:#ff1493;
+}
+
+button{
+    padding:15px 30px;
+    font-size:20px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    margin:10px;
+}
+
+#yes{
+    background:#ff1493;
+    color:white;
+}
+
+#no{
+    background:#ccc;
+}
+
+#message{
+    font-size:28px;
+    margin-top:30px;
+    color:#d1006f;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎁 A Special Surprise For You 🎁</h1>
+
+<p>Click the button below to open your gift!</p>
+
+<button id="yes" onclick="showMessage()">Open Gift 🎁</button>
+<button id="no" onmouseover="moveButton()">No Thanks 😭</button>
+
+<div id="message"></div>
+
+<script>
+let stage = 0;
+
+function showMessage(){
+
+stage++;
+
+if(stage==1){
+document.getElementById("message").innerHTML=
+"🚨 WARNING 🚨<br><br>Your age has been leaked to the internet!";
+}
+
+else if(stage==2){
+document.getElementById("message").innerHTML=
+"😱 The FBI Birthday Department has located you...";
+}
+
+else if(stage==3){
+document.getElementById("message").innerHTML=
+"📢 Official Report:<br><br>You are now ONE YEAR OLDER!";
+}
+
+else{
+document.getElementById("message").innerHTML=
+"🎉🎂 HAPPY BIRTHDAY! 🎂🎉<br><br>Just kidding ❤️<br><br>May your day be filled with happiness, laughter, love, and lots of cake. Wishing you an amazing year ahead! 🎁✨";
+confetti();
+}
+}
+
+function moveButton(){
+let btn=document.getElementById("no");
+btn.style.position="absolute";
+btn.style.left=Math.random()*80+"%";
+btn.style.top=Math.random()*80+"%";
+}
+
+function confetti(){
+for(let i=0;i<100;i++){
+let c=document.createElement('div');
+c.innerHTML='🎉';
+c.style.position='absolute';
+c.style.left=Math.random()*100+'vw';
+c.style.top='-20px';
+c.style.fontSize='30px';
+document.body.appendChild(c);
+
+let pos=0;
+let fall=setInterval(()=>{
+pos+=5;
+c.style.top=pos+'px';
+if(pos>window.innerHeight){
+clearInterval(fall);
+}
+},20);
+}
+}
+</script>
+
+</body>
+</html>
